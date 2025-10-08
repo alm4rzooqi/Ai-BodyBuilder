@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Bodybuilding Workouts — Multi-Muscle Demo</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#ff6b6b;--muted:#9aa4b2;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;background:linear-gradient(180deg,#071021 0%, #071824 100%);color:#e6eef6;line-height:1.45}
+    header{padding:20px 24px;display:flex;align-items:center;gap:16px;border-bottom:1px solid rgba(255,255,255,0.03)}
+    .logo{font-weight:700;letter-spacing:0.6px}
+    .container{max-width:1200px;margin:28px auto;padding:0 18px}
+    nav button{background:transparent;border:1px solid rgba(255,255,255,0.1);padding:6px 10px;border-radius:8px;color:inherit;cursor:pointer}
+    .section{margin-top:40px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);margin-top:16px}
+    h2{margin:0 0 10px 0}
+    .workout-list{display:flex;flex-direction:column;gap:12px}
+    .workout{display:flex;gap:12px;align-items:flex-start}
+    .thumb{width:100px;height:70px;border-radius:8px;background:#061225;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px}
+    h3{margin:0 0 6px 0}
+    p.muted{color:var(--muted);margin:0}
+    .meta{font-size:13px;color:var(--muted);margin-top:6px}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:6px 10px;border-radius:8px;color:var(--muted);cursor:pointer}
+    footer{margin-top:40px;color:var(--muted);font-size:13px;text-align:center}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">AI Bodybuilder</div>
+    <nav style="margin-left:auto;display:flex;gap:10px">
+      <button onclick="scrollToSection('chest')">Chest</button>
+      <button onclick="scrollToSection('back')">Back</button>
+      <button onclick="scrollToSection('arms')">Arms</button>
+      <button onclick="scrollToSection('shoulders')">Shoulders</button>
+      <button onclick="scrollToSection('legs')">Legs</button>
+      <button onclick="scrollToSection('core')">Core</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="chest" class="section">
+      <h2>Chest Workouts</h2>
+      <div class="card workout-list" id="chest-list"></div>
+    </section>
+
+    <section id="back" class="section">
+      <h2>Back Workouts</h2>
+      <div class="card workout-list" id="back-list"></div>
+    </section>
+
+    <section id="arms" class="section">
+      <h2>Arm Workouts (Biceps, Triceps, Brachialis)</h2>
+      <div class="card workout-list" id="arms-list"></div>
+    </section>
+
+    <section id="shoulders" class="section">
+      <h2>Shoulder Workouts</h2>
+      <div class="card workout-list" id="shoulders-list"></div>
+    </section>
+
+    <section id="legs" class="section">
+      <h2>Leg Workouts</h2>
+      <div class="card workout-list" id="legs-list"></div>
+    </section>
+
+    <section id="core" class="section">
+      <h2>Core Workouts</h2>
+      <div class="card workout-list" id="core-list"></div>
+    </section>
+
+    <footer>
+      Built as a single-file demo — add real backend + AI generation for production.
+    </footer>
+  </main>
+
+  <script>
+    // Example workouts grouped by section
+    const workouts = {
+      chest: [
+        {name:'Incline Dumbbell Press',desc:'Upper chest focus using dumbbells.',muscles:'Upper chest, shoulders, triceps'},
+        {name:'Flat Barbell Bench Press',desc:'Classic strength chest builder.',muscles:'Chest, shoulders, triceps'}
+      ],
+      back: [
+        {name:'Pull-up',desc:'Bodyweight exercise for back width.',muscles:'Lats, biceps, traps'},
+        {name:'Barbell Row',desc:'Compound back mass builder.',muscles:'Lats, rhomboids, erectors'}
+      ],
+      arms: [
+        {name:'Barbell Curl',desc:'Bicep exercise for peak.',muscles:'Biceps short & long head'},
+        {name:'Tricep Pushdown',desc:'Isolates tricep lateral head.',muscles:'Triceps lateral head'},
+        {name:'Hammer Curl',desc:'Targets brachialis and forearms.',muscles:'Brachialis, forearm'}
+      ],
+      shoulders: [
+        {name:'Overhead Press',desc:'Press for shoulder strength.',muscles:'Front delts, triceps'},
+        {name:'Lateral Raise',desc:'Isolation for side delts.',muscles:'Lateral deltoid'}
+      ],
+      legs: [
+        {name:'Squat',desc:'King of leg exercises.',muscles:'Quads, glutes, hamstrings'},
+        {name:'Romanian Deadlift',desc:'Posterior chain builder.',muscles:'Hamstrings, glutes, erectors'}
+      ],
+      core: [
+        {name:'Plank',desc:'Core stability exercise.',muscles:'Abs, transverse abdominis'},
+        {name:'Hanging Leg Raise',desc:'Strengthens lower abs.',muscles:'Rectus abdominis, hip flexors'}
+      ]
+    };
+
+    function render(){
+      for(const group in workouts){
+        const list = document.getElementById(group+'-list');
+        workouts[group].forEach(w=>{
+          const el=document.createElement('div');el.className='workout';
+          el.innerHTML=`<div class="thumb">IMG</div>
+            <div><h3>${w.name}</h3><p class="muted">${w.desc}</p><div class="meta">${w.muscles}</div></div>`;
+          list.appendChild(el);
+        });
+      }
+    }
+
+    function scrollToSection(id){
+      document.getElementById(id).scrollIntoView({behavior:'smooth'});
+    }
+
+    render();
+  </script>
+</body>
+</html>
+
+<!-- Ahmed Almarzooqi Section -->
+<section class="section" id="ahmed-almarzooqi">
+  <div class="container">
+    <div class="content">
+      <h2 class="section-title">Ahmed Almarzooqi</h2>
+      <p>This is a custom section added by Ahmed Almarzooqi. It follows the same design as the rest of the website.</p>
+    </div>
+  </div>
+</section>
